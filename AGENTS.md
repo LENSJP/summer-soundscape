@@ -47,7 +47,6 @@ Delete each entry in the change that fixes it.
 
 - `pnpm lint` fails (ESLint 9 has no flat config) and `pnpm format:check` fails (Biome has no `--check`
   flag). `pnpm format` also rewrites unrelated files, so do not mix it into another change.
-- `pnpm install` can exit with `ERR_PNPM_IGNORED_BUILDS` on newer pnpm. Type check and build still work.
 - Tailwind is v4, but `src/index.css` uses v3 `@tailwind` directives. Classes that need theme values
   (`p-4`, `text-sm`, `text-gray-800`) generate no CSS, so layout relies on custom CSS and inline styles.
   Fixing this changes how the page looks; ask first.

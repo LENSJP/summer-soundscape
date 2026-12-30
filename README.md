@@ -29,7 +29,7 @@ Visit the experience: [summer-soundscape.github.io](https://your-username.github
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22.12+
 - pnpm
 
 ### Setup
