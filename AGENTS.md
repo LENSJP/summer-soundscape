@@ -13,10 +13,12 @@ It is also a prototype for later HCI research. One person uses it alone, for a f
 
 ## Commands
 
-Use pnpm.
+Use pnpm. The toolchain is Vite+ (`vp`), configured in `vite.config.ts`; call it through the scripts.
 
 - `pnpm dev`: dev server on port 3000
-- `pnpm typecheck && pnpm build`: run both before calling a change done; CI runs the same two
+- `pnpm check && pnpm build`: run both before calling a change done; CI runs the same two. `check` covers
+  formatting (Oxfmt), lint (Oxlint) and types (tsrs)
+- `pnpm format`: format everything
 
 There are no automated tests. Check UI changes in a browser. If you could not listen to the audio, say so
 instead of reporting that it works.
@@ -45,8 +47,6 @@ production. Use `./sounds/...` and `./logo.svg`. The `SoundPath` type says `/sou
 
 Delete each entry in the change that fixes it.
 
-- `pnpm lint` fails (ESLint 9 has no flat config) and `pnpm format:check` fails (Biome has no `--check`
-  flag). `pnpm format` also rewrites unrelated files, so do not mix it into another change.
 - Tailwind is v4, but `src/index.css` uses v3 `@tailwind` directives. Classes that need theme values
   (`p-4`, `text-sm`, `text-gray-800`) generate no CSS, so layout relies on custom CSS and inline styles.
   Fixing this changes how the page looks; ask first.

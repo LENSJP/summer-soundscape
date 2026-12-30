@@ -22,7 +22,7 @@ Visit the experience: [summer-soundscape.github.io](https://your-username.github
 - **Frontend**: Solid.js + TypeScript
 - **Audio**: Tone.js (Web Audio API)
 - **Styling**: Tailwind CSS
-- **Build**: Vite
+- **Build**: Vite+ (Vite, Oxlint, Oxfmt, tsrs, Vitest)
 - **Deploy**: GitHub Pages
 
 ## 🔧 Development
@@ -51,9 +51,10 @@ pnpm dev
 ```bash
 pnpm dev          # Start development server
 pnpm build        # Build for production
-pnpm preview      # Preview production build
-pnpm format       # Format code with Biome
-pnpm lint         # Lint code with ESLint
+pnpm serve        # Preview production build
+pnpm check        # Check formatting, lint and types
+pnpm format       # Format code with Oxfmt
+pnpm lint         # Lint code with Oxlint
 ```
 
 ## 🎨 Sound Categories
