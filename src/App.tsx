@@ -2,7 +2,7 @@ import { Component, createSignal, onMount, For } from 'solid-js';
 import { soundscape, soundscapeActions } from './stores/soundscape';
 import { MultiAudioManager } from './audio/MultiAudioManager';
 import { SUMMER_SOUNDS } from './config/sounds';
-import type { Volume, SoundId } from './types';
+import type { Volume } from './types';
 import { createVolume, createSoundId } from './types';
 import { ChevronRight } from 'lucide-solid';
 // Simple SVG icons to avoid import issues
@@ -55,7 +55,7 @@ const App: Component = () => {
       console.log('Summer Soundscape ready - sounds will load on first interaction');
     } catch (err) {
       console.error('Failed to initialize soundscape:', err);
-      setError(`Failed to prepare audio: ${err}`);
+      setError(`Failed to prepare audio: ${String(err)}`);
     }
   });
 
@@ -107,7 +107,7 @@ const App: Component = () => {
       <div
         class="fixed inset-0 bg-cover bg-center bg-no-repeat -z-10"
         style="background-image: url('./background.webp')"
-      ></div>
+      />
 
       {/* Logo at top left */}
       <div class="logo-position">
@@ -140,7 +140,7 @@ const App: Component = () => {
       )}
 
       {/* Spacer to push content to bottom */}
-      <div class="flex-grow"></div>
+      <div class="flex-grow" />
 
       {/* Sound Controls at bottom - 4x2 grid */}
       <div class="sound-controls">

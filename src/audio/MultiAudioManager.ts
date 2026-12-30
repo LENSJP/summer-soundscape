@@ -165,7 +165,7 @@ export class MultiAudioManager {
       }
 
       // Start all players
-      for (const [soundId, player] of this.players) {
+      for (const [, player] of this.players) {
         if (player.state !== 'started') {
           player.start();
         }
@@ -179,7 +179,7 @@ export class MultiAudioManager {
 
   stopAll(): void {
     try {
-      for (const [soundId, player] of this.players) {
+      for (const [, player] of this.players) {
         if (player.state === 'started') {
           player.stop();
         }
@@ -212,7 +212,7 @@ export class MultiAudioManager {
 
   dispose(): void {
     // Dispose all players
-    for (const [soundId, player] of this.players) {
+    for (const [, player] of this.players) {
       player.dispose();
     }
     this.players.clear();
