@@ -20,14 +20,14 @@ export class MultiAudioManager {
     try {
       // Only initialize if not already done
       if (this.isInitialized) return;
-      
+
       await this.initializeTone();
-      
+
       // Ensure audio context is running
       if (this.Tone.getContext().state !== 'running') {
         await this.Tone.start();
       }
-      
+
       // Create master gain node after AudioContext starts
       this.masterGain = new this.Tone.Gain(0.7).toDestination();
       this.isInitialized = true;
