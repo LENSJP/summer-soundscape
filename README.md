@@ -29,7 +29,7 @@ Visit the experience: [summer-soundscape.github.io](https://your-username.github
 
 ### Prerequisites
 
-- Node.js 22.12+
+- Node.js 26 (pinned in `mise.toml`)
 - pnpm
 
 ### Setup
