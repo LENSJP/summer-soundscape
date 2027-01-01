@@ -22,7 +22,7 @@ Visit the experience: [summer-soundscape.github.io](https://your-username.github
 - **Frontend**: Solid.js + TypeScript
 - **Audio**: Web Audio API
 - **Styling**: Tailwind CSS
-- **Build**: Vite+ (Vite, Oxlint, Oxfmt, tsrs, Vitest)
+- **Build**: Vite+ (Vite, Oxlint, Oxfmt, tsrs, Vitest), Playwright
 - **Deploy**: GitHub Pages
 
 ## 🔧 Development
@@ -53,6 +53,8 @@ pnpm dev          # Start development server
 pnpm build        # Build for production
 pnpm serve        # Preview production build
 pnpm check        # Check formatting, lint and types
+pnpm test         # Unit tests
+pnpm test:e2e     # Build, then test in Chromium and WebKit
 pnpm format       # Format code with Oxfmt
 pnpm lint         # Lint code with Oxlint
 ```
