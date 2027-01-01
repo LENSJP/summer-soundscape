@@ -16,20 +16,10 @@
     "test": "vp test run",
     "test:e2e": "pnpm build && playwright test"
   },
-  "dependencies": {
-    "lucide-solid": "^0.542.0",
-    "solid-js": "1.9.21"
-  },
   "devDependencies": {
     "@playwright/test": "1.66.1",
-    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
-    "autoprefixer": "^10.4.21",
-    "eslint-plugin-solid": "0.20.1",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^4.3.5",
     "vite": "catalog:",
-    "vite-plugin-solid": "^2.11.17",
     "vite-plus": "catalog:"
   },
   "packageManager": "pnpm@12.23.0"
