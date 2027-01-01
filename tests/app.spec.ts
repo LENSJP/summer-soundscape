@@ -196,9 +196,10 @@ test('fits a small phone', async ({ page }) => {
   const guide = await button(page, '使い方').boundingBox();
   expect(logo!.x + logo!.width).toBeLessThanOrEqual(guide!.x);
 
-  // The longest name stays on one line, and the slider is long enough to adjust.
+  // The longest name stays on one line, and both controls are large enough to touch.
   const name = await page.getByText('プール').boundingBox();
   expect(name!.height).toBeLessThan(30);
+  expect((await button(page, 'プール').boundingBox())!.height).toBeGreaterThanOrEqual(40);
   expect((await slider(page, 'プール').boundingBox())!.width).toBeGreaterThan(90);
 
   await button(page, 'はじめから').click();

@@ -56,7 +56,10 @@ nav {
   font-size: 0.8333rem;
 }
 
+/* The negative margin cancels the padding: a larger target in the same place. */
 nav button {
+  margin: -0.75rem -0.5rem;
+  padding: 0.75rem 0.5rem;
   white-space: nowrap;
 }
 
@@ -87,17 +90,14 @@ main {
   list-style: none;
 }
 
-.heading {
+.toggle {
   display: flex;
   align-items: center;
   gap: 1rem;
-  height: 1.5rem;
-  margin-bottom: 0.75rem;
+  height: 2.625rem;
+  margin: -1rem -0.75rem 0.625rem;
+  padding: 1rem 0.75rem 0.125rem;
   white-space: nowrap;
-}
-
-.toggle {
-  line-height: 0;
 }
 
 .toggle[aria-pressed='true'] .play,
@@ -112,25 +112,36 @@ main {
 }
 
 input[type='range'] {
+  --dot: 12px;
+  --thumb: var(--dot);
+  /* How far the grab area reaches beyond the dot on each side. */
+  --reach: calc((var(--thumb) - var(--dot)) / 2);
   appearance: none;
   flex-grow: 1;
   min-width: 0;
-  height: 1rem;
-  background: linear-gradient(black, black) center / 100% 1px no-repeat;
+  height: 36px;
+  margin: 0 calc(-1 * var(--reach));
+  background: linear-gradient(black, black) center / calc(100% - 2 * var(--reach)) 1px no-repeat;
   cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  input[type='range'] {
+    --thumb: 36px;
+  }
 }
 
 /* Separate rules, because a browser drops the whole rule when it does not know one of the selectors. */
 input[type='range']::-webkit-slider-thumb {
   appearance: none;
-  width: 12px;
-  height: 12px;
+  width: var(--thumb);
+  height: var(--thumb);
   background: radial-gradient(black 5.4px, transparent 6.3px);
 }
 
 input[type='range']::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
+  width: var(--thumb);
+  height: var(--thumb);
   border: none;
   background: radial-gradient(black 5.4px, transparent 6.3px);
 }
@@ -172,8 +183,10 @@ dialog p {
 
 .close {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+  top: 0;
+  right: 0;
+  width: 2.75rem;
+  height: 2.75rem;
   font-size: 1.25rem;
 }
 

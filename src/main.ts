@@ -34,7 +34,6 @@ const sounds = SOUNDS.map(({ name, url }) => {
     slider: find('input', item),
   };
   find('.name', item).textContent = name;
-  sound.button.ariaLabel = name;
   sound.slider.ariaLabel = `${name}の音量`;
   sound.button.addEventListener('click', () => void toggle(sound));
   sound.slider.addEventListener('input', () => changeVolume(sound, sound.slider.valueAsNumber));
