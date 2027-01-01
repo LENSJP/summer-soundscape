@@ -185,3 +185,24 @@ test('dialogs open, take focus and close without losing settings', async ({ page
 
   await expect(slider(page, '波')).toHaveValue('20');
 });
+
+test('fits a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('./');
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBe(320);
+
+  const logo = await page.getByRole('img', { name: '夏の存在証明' }).boundingBox();
+  const guide = await button(page, '使い方').boundingBox();
+  expect(logo!.x + logo!.width).toBeLessThanOrEqual(guide!.x);
+
+  // The longest name stays on one line, and the slider is long enough to adjust.
+  const name = await page.getByText('プール').boundingBox();
+  expect(name!.height).toBeLessThan(30);
+  expect((await slider(page, 'プール').boundingBox())!.width).toBeGreaterThan(90);
+
+  await button(page, 'はじめから').click();
+  const choice = await page.getByRole('button', { name: 'はじめから作り直す' }).boundingBox();
+  expect(choice!.x).toBeGreaterThanOrEqual(16);
+  expect(choice!.x + choice!.width).toBeLessThanOrEqual(304);
+});
