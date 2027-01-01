@@ -109,11 +109,13 @@ const App: Component = () => {
       </div>
 
       {/* Error display */}
-      {error() && (
-        <div class="mb-6 p-4 rounded-lg max-w-3xl mx-auto w-full">
-          <p class="text-red-700 text-sm bg-white/90 p-2 rounded">{error()}</p>
-        </div>
-      )}
+      <div role="alert">
+        {error() && (
+          <div class="mb-6 p-4 rounded-lg max-w-3xl mx-auto w-full">
+            <p class="text-red-700 text-sm bg-white/90 p-2 rounded">{error()}</p>
+          </div>
+        )}
+      </div>
 
       {/* Spacer to push content to bottom */}
       <div class="flex-grow" />
@@ -131,6 +133,9 @@ const App: Component = () => {
                     <span class="text-sm font-medium text-gray-800">{sound.name}</span>
                     <button
                       onClick={() => toggle(sound)}
+                      aria-label={sound.name}
+                      aria-pressed={status() === 'stopped' ? 'false' : 'true'}
+                      aria-busy={status() === 'loading' ? 'true' : 'false'}
                       class={`w-8 h-8 rounded-none flex items-center justify-center transition-colors border-none ${
                         status() !== 'stopped'
                           ? 'text-green-600'
@@ -150,6 +155,7 @@ const App: Component = () => {
                     <div class="flex-1 relative flex items-center">
                       <input
                         type="range"
+                        aria-label={`${sound.name}の音量`}
                         min="0"
                         max="100"
                         value={state[sound.id].volume}
