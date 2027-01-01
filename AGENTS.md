@@ -46,9 +46,3 @@ production. Import files from `src/` so that Vite resolves the path; `index.html
 - Use jj, not git, for anything that writes. Commit directly onto `main`, without working branches.
 - Commit and push only when asked. Pushing `main` deploys the public site.
 - Conventional Commits in English, without emoji. Older commits contain emoji; do not copy that style.
-
-## Known issues
-
-Delete each entry in the change that fixes it.
-
-- `README.md` describes ten sounds and a `components/` directory that do not exist. Trust `src/`.

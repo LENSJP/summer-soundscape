@@ -8,10 +8,10 @@ _Interactive Summer Soundscape Experience_
 
 ## 🎵 Features
 
-- **10 Curated Summer Sounds** - From cicadas to festivals, waves to air conditioners
-- **Real-time Audio Mixing** - Adjust each sound's volume independently
+- **8 Summer Sounds** - From cicadas and waves to a festival and shaved ice
+- **Real-time Audio Mixing** - Play the sounds together and adjust the volume of each one
+- **Seamless Loops** - Every sound repeats without a gap
 - **Responsive Design** - Works on desktop, tablet, and mobile devices
-- **Lightweight & Fast** - Optimized for smooth audio performance
 
 ## 🚀 Live Demo
 
@@ -58,61 +58,44 @@ pnpm format       # Format code with Oxfmt
 pnpm lint         # Lint code with Oxlint
 ```
 
-## 🎨 Sound Categories
+## 🎨 Sounds
 
-### Nature Summer
-
-- 🦗 **Cicadas** - The quintessential summer chorus
-- 🌊 **Ocean Waves** - Rhythmic coastal ambiance
-- ⛈️ **Thunder** - Distant summer storms
-- 🌧️ **Rain** - Refreshing summer showers
-
-### Cultural Summer
-
-- 🏮 **Festival** - Traditional summer matsuri sounds
-- 🎆 **Fireworks** - Celebration in the night sky
-- 🎐 **Wind Chimes** - Gentle metallic melodies
-
-### Modern Summer
-
-- ❄️ **Air Conditioner** - Urban summer comfort
-- 🏊 **Pool** - Splashing water sounds
-- 🚗 **City Traffic** - The rhythm of summer streets
+- **Cicadas** (蝉)
+- **Waves** (波)
+- **Thunderstorm** (雷雨)
+- **Festival** (祭)
+- **Wind chimes** (風鈴)
+- **Pool** (プール)
+- **Airplane** (飛行機)
+- **Shaved ice** (かき氷)
 
 ## 🏗 Project Structure
 
 ```
+index.html          # Page structure, including the dialogs
 src/
-├── App.tsx                 # Main application
-├── components/
-│   ├── SoundController.tsx # Audio mixing interface
-│   ├── VolumeSlider.tsx   # Individual sound controls
-│   └── PlayButton.tsx     # Global play/pause
-├── stores/
-│   └── soundscape.ts      # Audio state management
-├── audio/
-│   └── AudioManager.ts    # Tone.js integration
-├── types/
-│   └── index.ts          # TypeScript definitions
-├── config/
-│   └── sounds.ts         # Audio configuration
-└── assets/
-    └── sounds/           # Audio files
+├── main.ts         # State, rendering and events
+├── audio.ts        # Playback with the Web Audio API
+├── audio.test.ts   # Unit test
+├── sounds.ts       # List of sounds
+├── sounds/         # Audio files
+├── style.css
+└── logo.svg
+public/             # Background photo and favicon
+tests/              # Browser tests (Playwright)
 ```
 
 ## 🎯 Usage
 
-1. **Load the Experience** - Audio files are loaded automatically
-2. **Press Play** - Start the ambient summer soundscape
-3. **Mix Your Summer** - Adjust individual sound volumes using sliders
-4. **Create Atmosphere** - Find your perfect summer mood combination
+1. **Play a sound** - Press its name or play button. The file loads on first play
+2. **Mix your summer** - Combine sounds and adjust the volume of each with its slider
+3. **Start over** - はじめから stops every sound and resets the volumes
 
 ## 🔊 Audio Technical Details
 
-- **Format**: MP3 128kbps for optimal quality/size balance
-- **Simultaneous Playback**: Up to 10 audio sources
-- **Looping**: All sounds seamlessly loop for continuous experience
-- **Web Audio API**: High-performance audio processing
+- **Format**: MP3, 128 kbps
+- **Playback**: Decoded in the browser and played with the Web Audio API, all 8 sounds at once if desired
+- **Looping**: Loops of up to 45 seconds, with the end crossfaded into the start
 
 ## 🎨 Design Philosophy
 
