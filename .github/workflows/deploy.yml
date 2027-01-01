@@ -32,8 +32,15 @@ jobs:
       - name: Check (format, lint, types)
         run: pnpm check
 
-      - name: Build
-        run: pnpm build
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Install test browsers
+        run: pnpm exec playwright install --with-deps --only-shell chromium webkit
+
+      # Also builds dist/, so the uploaded files are the ones that were tested.
+      - name: Build and browser tests
+        run: pnpm test:e2e
 
       - name: Upload artifact
         if: github.ref == 'refs/heads/main'

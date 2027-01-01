@@ -16,7 +16,7 @@ It is also a prototype for later HCI research. One person uses it alone, for a f
 Use pnpm. The toolchain is Vite+ (`vp`), configured in `vite.config.ts`; call it through the scripts.
 
 - `pnpm dev`: dev server on port 3000
-- `pnpm check && pnpm test && pnpm test:e2e`: run all three before calling a change done.
+- `pnpm check && pnpm test && pnpm test:e2e`: run all three before calling a change done; CI runs the same.
   `check` covers formatting (Oxfmt), lint (Oxlint) and types (tsrs). `test:e2e` builds, then runs Playwright in
   Chromium and WebKit; the first time, run `pnpm exec playwright install --only-shell chromium webkit`
 - `pnpm format`: format everything
