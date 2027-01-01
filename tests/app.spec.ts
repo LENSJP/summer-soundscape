@@ -183,6 +183,12 @@ test('dialogs open, take focus and close without losing settings', async ({ page
   await page.keyboard.press('Escape');
   await expect(guide).toBeHidden();
 
+  await button(page, 'はじめから').click();
+  const restart = page.getByRole('dialog', { name: 'はじめから' });
+  // Pressing Enter right away must not delete anything.
+  await expect(restart.getByRole('button', { name: 'キャンセルする' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(restart).toBeHidden();
   await expect(slider(page, '波')).toHaveValue('20');
 });
 
