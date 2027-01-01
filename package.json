@@ -9,7 +9,6 @@
     "dev": "vp dev",
     "build": "vp build",
     "serve": "vp preview",
-    "deploy": "pnpm build && gh-pages -d dist",
     "format": "vp fmt",
     "lint": "vp lint",
     "check": "vp check",
