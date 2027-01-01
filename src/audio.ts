@@ -12,6 +12,10 @@ export const toGain = (volume: number) => (volume / 100) * MASTER_GAIN;
 // Browsers allow audio only after a user gesture, so call this from a click handler, before any await.
 function openContext(): AudioContext {
   if (!context) {
+    // Safari only: without this, the iPhone silent switch mutes Web Audio.
+    const { audioSession } = navigator as { audioSession?: { type: string } };
+    if (audioSession) audioSession.type = 'playback';
+
     const created = new AudioContext();
     context = created;
     // iOS interrupts the context when the visitor leaves the page.
