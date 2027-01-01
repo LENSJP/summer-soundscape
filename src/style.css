@@ -33,6 +33,12 @@ button {
   cursor: pointer;
 }
 
+/* Black and white rings, so that one of them stands out on both the sky and the clouds. */
+:focus-visible {
+  outline: 2px solid black;
+  box-shadow: 0 0 0 4px white;
+}
+
 svg {
   flex-shrink: 0;
   fill: currentColor;
