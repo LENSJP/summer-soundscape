@@ -33,8 +33,7 @@ browser. If you could not listen to the audio, say so instead of reporting that 
   so keep each loop to 45 s or less.
 - Loops must be seamless: crossfade the end of the recording into its start (2 s, equal power) when cutting it.
   The original full-length recordings are in the history, before the loops were added.
-- To add or remove a sound, edit `src/sounds.ts` and `src/sounds/` (MP3, 128 kbps). The count is also written
-  by hand in the 使い方 dialog in `index.html`.
+- To add or remove a sound, edit `src/sounds.ts` and `src/sounds/` (MP3, 128 kbps).
 
 ## Asset paths
 

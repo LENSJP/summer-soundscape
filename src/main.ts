@@ -81,6 +81,7 @@ async function toggle(sound: Sound) {
   render();
 }
 
+find('#sound-count').textContent = String(SOUNDS.length);
 find('#open-guide').addEventListener('click', () => guide.showModal());
 find('#open-restart').addEventListener('click', () => restart.showModal());
 find('#reset').addEventListener('click', () => {
