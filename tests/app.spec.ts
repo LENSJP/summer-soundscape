@@ -171,3 +171,17 @@ test('loads every real sound only when it is played', async ({ page }) => {
   expect(new Set(requested).size).toBe(names.length);
   await expect.poll(() => level(page)).toBeGreaterThan(0.001);
 });
+
+test('dialogs open, take focus and close without losing settings', async ({ page }) => {
+  await page.goto('./');
+  await slider(page, '波').fill('20');
+
+  await button(page, '使い方').click();
+  const guide = page.getByRole('dialog', { name: '使い方' });
+  await expect(guide).toContainText('8つの夏の音');
+  await expect(guide.getByRole('button', { name: '閉じる' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(guide).toBeHidden();
+
+  await expect(slider(page, '波')).toHaveValue('20');
+});

@@ -9,14 +9,12 @@ import windChime from './sounds/wind_chime.mp3';
 
 // In display order.
 export const SOUNDS = [
-  { id: 'cicadas', name: '蝉', url: cicadas },
-  { id: 'wave', name: '波', url: wave },
-  { id: 'thunder', name: '雷雨', url: thunder },
-  { id: 'festival', name: '祭', url: festival },
-  { id: 'windChime', name: '風鈴', url: windChime },
-  { id: 'pool', name: 'プール', url: pool },
-  { id: 'airplane', name: '飛行機', url: airplane },
-  { id: 'shavedIce', name: 'かき氷', url: shavedIce },
-] as const;
-
-export type SoundId = (typeof SOUNDS)[number]['id'];
+  { name: '蝉', url: cicadas },
+  { name: '波', url: wave },
+  { name: '雷雨', url: thunder },
+  { name: '祭', url: festival },
+  { name: '風鈴', url: windChime },
+  { name: 'プール', url: pool },
+  { name: '飛行機', url: airplane },
+  { name: 'かき氷', url: shavedIce },
+];

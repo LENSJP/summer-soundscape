@@ -34,12 +34,13 @@ browser. If you could not listen to the audio, say so instead of reporting that 
 - Loops must be seamless: crossfade the end of the recording into its start (2 s, equal power) when cutting it.
   The original full-length recordings are in the history, before the loops were added.
 - To add or remove a sound, edit `src/sounds.ts` and `src/sounds/` (MP3, 128 kbps). The count is also written
-  by hand in the 使い方 modal in `src/App.tsx`.
+  by hand in the 使い方 dialog in `index.html`.
 
 ## Asset paths
 
 The site is served from `/summer-soundscape/`, so a runtime path starting with `/` returns 404 in
-production. Import files from `src/` so that Vite resolves the path; for `public/`, use `./logo.svg`.
+production. Import files from `src/` so that Vite resolves the path; `index.html` and CSS may use `/src/...` and
+`/...` for `public/`, because Vite rewrites those.
 
 ## Version control
 
@@ -51,7 +52,4 @@ production. Import files from `src/` so that Vite resolves the path; for `public
 
 Delete each entry in the change that fixes it.
 
-- Tailwind is v4, but `src/index.css` uses v3 `@tailwind` directives. Classes that need theme values
-  (`p-4`, `text-sm`, `text-gray-800`) generate no CSS, so layout relies on custom CSS and inline styles.
-  Fixing this changes how the page looks; ask first.
 - `README.md` describes ten sounds and a `components/` directory that do not exist. Trust `src/`.
