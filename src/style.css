@@ -106,6 +106,16 @@ main {
   white-space: nowrap;
 }
 
+.toggle svg {
+  transition: opacity 0.2s;
+}
+
+/* The delay keeps the icon from flickering when a sound loads quickly. */
+.toggle[aria-busy='true'] svg {
+  opacity: 0.4;
+  transition-delay: 0.2s;
+}
+
 .toggle[aria-pressed='true'] .play,
 .toggle[aria-pressed='false'] .pause {
   display: none;
