@@ -54,7 +54,7 @@ const App: Component = () => {
     setState(id, 'status', 'stopped');
   };
 
-  const toggle = async ({ id }: (typeof SOUNDS)[number]) => {
+  const toggle = async ({ id, name }: (typeof SOUNDS)[number]) => {
     if (state[id].status !== 'stopped') return stop(id);
 
     setError(null);
@@ -64,7 +64,7 @@ const App: Component = () => {
     } catch (cause) {
       console.error(cause);
       setState(id, 'status', 'stopped');
-      setError(`Failed to control ${id}. Please try again.`);
+      setError(`「${name}」を再生できませんでした。もう一度お試しください。`);
     }
   };
 
