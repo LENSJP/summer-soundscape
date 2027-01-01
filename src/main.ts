@@ -83,6 +83,14 @@ async function toggle(sound: Sound) {
 find('#sound-count').textContent = String(SOUNDS.length);
 find('#open-guide').addEventListener('click', () => guide.showModal());
 find('#open-restart').addEventListener('click', () => restart.showModal());
+for (const dialog of [guide, restart]) {
+  dialog.addEventListener('click', ({ target, clientX, clientY }) => {
+    // Clicks on the backdrop target the dialog itself, but so do clicks on its padding.
+    if (target !== dialog) return;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    if (clientX < left || clientX > right || clientY < top || clientY > bottom) dialog.close();
+  });
+}
 find('#reset').addEventListener('click', () => {
   error = '';
   for (const sound of sounds) {

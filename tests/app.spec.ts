@@ -192,6 +192,22 @@ test('dialogs open, take focus and close without losing settings', async ({ page
   await expect(slider(page, '波')).toHaveValue('20');
 });
 
+test('clicking outside a dialog closes it without losing settings', async ({ page }) => {
+  await page.goto('./');
+  await slider(page, '波').fill('20');
+
+  for (const name of ['使い方', 'はじめから']) {
+    await button(page, name).click();
+    const dialog = page.getByRole('dialog', { name });
+    const { x, y } = (await dialog.boundingBox())!;
+    await page.mouse.click(x + 5, y + 5); // the padding
+    await expect(dialog).toBeVisible();
+    await page.mouse.click(x - 5, y + 5); // the backdrop
+    await expect(dialog).toBeHidden();
+  }
+  await expect(slider(page, '波')).toHaveValue('20');
+});
+
 test('fits a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('./');
