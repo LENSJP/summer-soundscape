@@ -1,9 +1,7 @@
-import { Component, createSignal, onMount, For } from 'solid-js';
-import { soundscape, soundscapeActions } from './stores/soundscape';
-import { MultiAudioManager } from './audio/MultiAudioManager';
-import { SUMMER_SOUNDS } from './config/sounds';
-import type { Volume } from './types';
-import { createVolume, createSoundId } from './types';
+import { type Component, createSignal, For } from 'solid-js';
+import { createStore } from 'solid-js/store';
+import { createTrack, DEFAULT_VOLUME } from './audio';
+import { SOUNDS, type SoundId } from './sounds';
 import { ChevronRight } from 'lucide-solid';
 // Simple SVG icons to avoid import issues
 const PlayIcon = () => (
@@ -30,75 +28,53 @@ const VolumeIcon = () => (
   </svg>
 );
 
+type Status = 'stopped' | 'loading' | 'playing';
+
+const tracks = Object.fromEntries(
+  SOUNDS.map((sound) => [sound.id, createTrack(sound.url)])
+) as Record<SoundId, ReturnType<typeof createTrack>>;
+
 const App: Component = () => {
-  const audioManager = new MultiAudioManager();
+  const [state, setState] = createStore(
+    Object.fromEntries(
+      SOUNDS.map((sound) => [sound.id, { status: 'stopped', volume: DEFAULT_VOLUME }])
+    ) as Record<SoundId, { status: Status; volume: number }>
+  );
   const [error, setError] = createSignal<string | null>(null);
   const [showHowToUse, setShowHowToUse] = createSignal(false);
   const [showRestart, setShowRestart] = createSignal(false);
 
-  onMount(async () => {
-    try {
-      console.log('Preparing Summer Soundscape...');
-      console.log('Available sounds:', SUMMER_SOUNDS);
-
-      // Just verify that sound files exist without loading them
-      // This avoids AudioContext issues on page load
-      console.log('Sound files ready for loading on user interaction');
-
-      // Mark all sounds as ready (not loaded, but ready to load)
-      SUMMER_SOUNDS.forEach((config) => {
-        soundscapeActions.setSoundInitialized(config.id, true);
-        soundscapeActions.setSoundLoading(config.id, false);
-      });
-
-      soundscapeActions.setInitialized(true);
-      console.log('Summer Soundscape ready - sounds will load on first interaction');
-    } catch (err) {
-      console.error('Failed to initialize soundscape:', err);
-      setError(`Failed to prepare audio: ${String(err)}`);
-    }
-  });
-
-  const handleVolumeChange = (soundId: string, volume: Volume) => {
-    soundscapeActions.setSoundVolume(soundId, volume);
-    audioManager.setVolume(createSoundId(soundId), volume);
+  const changeVolume = (id: SoundId, volume: number) => {
+    setState(id, 'volume', volume);
+    tracks[id].setVolume(volume);
   };
 
-  const handleSoundToggle = async (soundId: string) => {
+  const stop = (id: SoundId) => {
+    tracks[id].stop();
+    setState(id, 'status', 'stopped');
+  };
+
+  const toggle = async ({ id }: (typeof SOUNDS)[number]) => {
+    if (state[id].status !== 'stopped') return stop(id);
+
+    setError(null);
+    setState(id, 'status', 'loading');
     try {
-      await MultiAudioManager.startAudioContext();
-
-      const sound = soundscape.sounds[soundId];
-      if (!sound) return;
-
-      // If sound is not loaded yet, load it first
-      if (!sound.isLoaded) {
-        console.log(`Loading sound ${soundId} for first time...`);
-        soundscapeActions.setSoundLoading(soundId, true);
-
-        const config = SUMMER_SOUNDS.find((s) => s.id === soundId);
-        if (!config) {
-          throw new Error(`Sound configuration not found for ${soundId}`);
-        }
-
-        await audioManager.loadSound(createSoundId(soundId), config.path);
-        soundscapeActions.setSoundLoaded(soundId, true);
-        soundscapeActions.setSoundLoading(soundId, false);
-        console.log(`Sound ${soundId} loaded successfully`);
-      }
-
-      if (sound.isPlaying) {
-        audioManager.stop(createSoundId(soundId));
-        soundscapeActions.setSoundPlayback(soundId, false);
-      } else {
-        await audioManager.play(createSoundId(soundId));
-        soundscapeActions.setSoundPlayback(soundId, true);
-      }
-    } catch (err) {
-      console.error(`Failed to toggle sound ${soundId}:`, err);
-      setError(`Failed to control ${soundId}. Please try again.`);
-      soundscapeActions.setSoundLoading(soundId, false);
+      if (await tracks[id].play()) setState(id, 'status', 'playing');
+    } catch (cause) {
+      console.error(cause);
+      setState(id, 'status', 'stopped');
+      setError(`Failed to control ${id}. Please try again.`);
     }
+  };
+
+  const reset = () => {
+    for (const { id } of SOUNDS) {
+      stop(id);
+      changeVolume(id, DEFAULT_VOLUME);
+    }
+    setError(null);
+    setShowRestart(false);
   };
 
   return (
@@ -145,23 +121,24 @@ const App: Component = () => {
       {/* Sound Controls at bottom - 4x2 grid */}
       <div class="sound-controls">
         <div class="sound-grid">
-          <For each={SUMMER_SOUNDS}>
-            {(config) => {
-              const sound = () => soundscape.sounds[config.id];
+          <For each={SOUNDS}>
+            {(sound) => {
+              const status = () => state[sound.id].status;
               return (
                 <div class="p-4">
                   {/* Top row: Sound name immediately followed by play button */}
                   <div class="sound-header">
-                    <span class="text-sm font-medium text-gray-800">{config.name}</span>
+                    <span class="text-sm font-medium text-gray-800">{sound.name}</span>
                     <button
-                      onClick={() => handleSoundToggle(config.id)}
-                      disabled={!sound()?.isInitialized}
+                      onClick={() => toggle(sound)}
                       class={`w-8 h-8 rounded-none flex items-center justify-center transition-colors border-none ${
-                        sound()?.isPlaying ? 'text-green-600' : 'text-gray-600 hover:text-gray-800'
+                        status() !== 'stopped'
+                          ? 'text-green-600'
+                          : 'text-gray-600 hover:text-gray-800'
                       } disabled:opacity-50 disabled:cursor-not-allowed`}
                       style="background: none; -webkit-appearance: none; color: inherit;"
                     >
-                      {sound()?.isPlaying ? <PauseIcon /> : <PlayIcon />}
+                      {status() === 'stopped' ? <PlayIcon /> : <PauseIcon />}
                     </button>
                   </div>
 
@@ -175,11 +152,8 @@ const App: Component = () => {
                         type="range"
                         min="0"
                         max="100"
-                        value={sound()?.volume || 0}
-                        onInput={(e) =>
-                          handleVolumeChange(config.id, createVolume(Number(e.currentTarget.value)))
-                        }
-                        disabled={!sound()?.isInitialized}
+                        value={state[sound.id].volume}
+                        onInput={(e) => changeVolume(sound.id, e.currentTarget.valueAsNumber)}
                         class="custom-slider w-full h-2 cursor-pointer disabled:cursor-not-allowed"
                       />
                     </div>
@@ -190,15 +164,6 @@ const App: Component = () => {
           </For>
         </div>
       </div>
-
-      {!soundscape.isInitialized && (
-        <div class="text-center text-gray-500 mt-4">
-          <p>Loading audio files...</p>
-          <div class="text-xs mt-2">
-            <p>If loading takes too long, please check the browser console for details</p>
-          </div>
-        </div>
-      )}
 
       {/* Debug info */}
       {/* <div style="position: fixed; top: 50px; left: 50px; background: red; color: white; padding: 5px; z-index: 999;"> */}
@@ -272,16 +237,7 @@ const App: Component = () => {
             </div>
             <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
               <button
-                onClick={() => {
-                  // Reset all sounds
-                  SUMMER_SOUNDS.forEach((config) => {
-                    audioManager.stop(createSoundId(config.id));
-                    soundscapeActions.setSoundPlayback(config.id, false);
-                    soundscapeActions.setSoundVolume(config.id, createVolume(50));
-                    audioManager.setVolume(createSoundId(config.id), createVolume(50));
-                  });
-                  setShowRestart(false);
-                }}
+                onClick={reset}
                 style="width: 350px; height: 40px; flex-shrink: 0; border-radius: 50px; border: 1px solid #000; font-family: serif; background: none; color: #000; display: flex; align-items: center; justify-content: center; gap: 8px;"
                 class="hover:bg-gray-100"
               >

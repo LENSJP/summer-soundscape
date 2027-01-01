@@ -25,17 +25,20 @@ instead of reporting that it works.
 
 ## Audio
 
-- Browsers block audio until a user gesture. Load Tone.js with `await import('tone')` inside a click
-  handler's call chain; at the top of a file, only `import type` from `tone` is allowed.
-- Sound files load on first play, not on page load. They total about 17 MB, so do not preload them all.
-- To add or remove a sound, edit `src/config/sounds.ts` and `public/sounds/` (MP3, 128 kbps). The count is
-  also written by hand in the 使い方 modal in `src/App.tsx`.
+- `src/audio.ts` plays decoded buffers with the Web Audio API. Do not switch to `<audio loop>`: Safari drops
+  out for up to 0.6 s at each loop.
+- Browsers block audio until a user gesture, so nothing may create the `AudioContext` before a click.
+- Sound files load on first play, not on page load. Decoded audio takes about 0.4 MB per second of stereo,
+  so keep each loop to 45 s or less.
+- Loops must be seamless: crossfade the end of the recording into its start (2 s, equal power) when cutting it.
+  The original full-length recordings are in the history, before the loops were added.
+- To add or remove a sound, edit `src/sounds.ts` and `src/sounds/` (MP3, 128 kbps). The count is also written
+  by hand in the 使い方 modal in `src/App.tsx`.
 
 ## Asset paths
 
 The site is served from `/summer-soundscape/`, so a runtime path starting with `/` returns 404 in
-production. Use `./sounds/...` and `./logo.svg`. The `SoundPath` type says `/sounds/...`, but
-`createSoundPath` returns the relative form on purpose.
+production. Import files from `src/` so that Vite resolves the path; for `public/`, use `./logo.svg`.
 
 ## Version control
 

@@ -13,6 +13,10 @@ export default defineConfig({
     target: 'esnext',
     outDir: 'dist',
   },
+  test: {
+    environment: 'node', // vite-plugin-solid would select jsdom
+    include: ['src/**/*.test.ts'],
+  },
   fmt: {
     ignorePatterns: ['.claude/**'],
     singleQuote: true,

@@ -20,7 +20,7 @@ Visit the experience: [summer-soundscape.github.io](https://your-username.github
 ## 🛠 Tech Stack
 
 - **Frontend**: Solid.js + TypeScript
-- **Audio**: Tone.js (Web Audio API)
+- **Audio**: Web Audio API
 - **Styling**: Tailwind CSS
 - **Build**: Vite+ (Vite, Oxlint, Oxfmt, tsrs, Vitest)
 - **Deploy**: GitHub Pages
