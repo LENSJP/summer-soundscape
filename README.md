@@ -15,7 +15,7 @@ _Interactive Summer Soundscape Experience_
 
 ## 🚀 Live Demo
 
-Visit the experience: [summer-soundscape.github.io](https://your-username.github.io/summer-soundscape/)
+Visit the experience: [lensjp.github.io/summer-soundscape](https://lensjp.github.io/summer-soundscape/)
 
 ## 🛠 Tech Stack
 
@@ -35,7 +35,7 @@ Visit the experience: [summer-soundscape.github.io](https://your-username.github
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/summer-soundscape.git
+git clone https://github.com/LENSJP/summer-soundscape.git
 cd summer-soundscape
 
 # Install dependencies
